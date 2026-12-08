@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/SpolzerMod/twinly/security/advisories/new
+    about: Tokens, proxy credentials, the encrypted account store. Reported privately, not in a public issue.
+  - name: Banned or kicked by a server
+    url: https://github.com/SpolzerMod/twinly#is-this-allowed-on-servers
+    about: Server rules on alts and multiple accounts are up to each server. Twinly can't lift a ban.

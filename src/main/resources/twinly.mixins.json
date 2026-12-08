@@ -1,0 +1,37 @@
+{
+	"required": true,
+	"package": "dev.twinly.mixin",
+	"plugin": "dev.twinly.mixin.TwinlyMixinPlugin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ChatComponentMixin",
+		"ClientCommonPacketListenerImplMixin",
+		"ClientConfigurationPacketListenerImplMixin",
+		"ClientHandshakePacketListenerImplMixin",
+		"ClientLevelMixin",
+		"ClientPacketListenerMixin",
+		"ClientPlayNetworkAddonMixin",
+		"ConnectionMixin",
+		"DownloadedPackSourceMixin",
+		"GuiMixin",
+		"KeyboardHandlerMixin",
+		"LevelRendererMixin",
+		"ListenerAndPacketMixin",
+		"MinecraftAccessor",
+		"MinecraftMixin",
+		"NativeImageMixin",
+		"SessionSearchTreesMixin",
+		"SimpleReloadInstanceAccessor",
+		"SoundManagerMixin",
+		"TrueTypeGlyphProviderMixin",
+		"ToastManagerMixin",
+		"WaitingForPlayerChunkMixin",
+		"compat.XaeroMinimapCoreMixin",
+		"compat.XaeroMinimapEventsMixin",
+		"compat.XaeroWorldMapCoreMixin",
+		"compat.XaeroWorldMapEventsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

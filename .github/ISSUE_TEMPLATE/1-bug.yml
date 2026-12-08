@@ -1,0 +1,93 @@
+name: Bug
+description: Something crashes, disconnects or behaves wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [latest release](https://github.com/SpolzerMod/twinly/releases) and [existing issues](https://github.com/SpolzerMod/twinly/issues?q=is%3Aissue) first. A clash with another mod goes to "Mod conflict"; anything about tokens, proxies or the encrypted store goes to [Report a vulnerability](https://github.com/SpolzerMod/twinly/security/advisories/new). Issues in Russian are fine too.
+
+  - type: input
+    id: version
+    attributes:
+      label: Twinly version
+      description: From the jar name or the Mods screen.
+      placeholder: "1.0.0-beta"
+    validations:
+      required: true
+
+  - type: input
+    id: loader
+    attributes:
+      label: Minecraft, Fabric Loader and Fabric API
+      placeholder: "1.21.11 · Loader 0.20.1 · Fabric API 0.141.7"
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The list from `.minecraft/mods`, or "none". If it only happens with other mods installed, try with Twinly and Fabric API alone.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accounts
+    attributes:
+      label: Accounts
+      description: What was involved when it happened.
+      multiple: true
+      options:
+        - Microsoft
+        - Offline
+        - Launcher account
+        - Proxy
+    validations:
+      required: true
+
+  - type: input
+    id: server
+    attributes:
+      label: Server
+      description: Server software and version, or a public address if the problem is specific to one server.
+      placeholder: "Paper 1.21.11 behind Velocity · play.example.net"
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you see. Screenshots and recordings can be dropped right here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Step by step from the title screen. If it doesn't happen every time, say how often.
+      placeholder: |
+        1. Connect two accounts to the same server.
+        2. Switch to the second one with Alt+2.
+        3. Leave the server from the pause menu.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        `.minecraft/logs/latest.log` (or `crash-reports/…` after a crash). Paste it here or upload to [mclo.gs](https://mclo.gs) and put the link. Twinly never logs tokens or passwords; server addresses and account names can be replaced with `***`.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It happens on the latest release.
+          required: true
+        - label: No open or closed issue describes the same thing.
+          required: true

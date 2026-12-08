@@ -1,0 +1,91 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+repositories {
+	mavenCentral()
+	// Only for compatibility runs (see "compat" below); never part of the mod jar.
+	exclusiveContent {
+		forRepository { maven { url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" }
+	}
+}
+
+// ./gradlew runClient -Pcompat : the dev client with the mods players actually pair Twinly with,
+// plus a startup mixin audit (every target class is loaded and transformed up front), so a clash
+// fails at launch instead of on the first server that sends the wrong packet.
+def compat = project.hasProperty("compat")
+
+loom {
+	accessWidenerPath = file("src/main/resources/twinly.accesswidener")
+
+	mods {
+		"twinly" {
+			sourceSet sourceSets.main
+		}
+	}
+
+	runs {
+		// Local test server (offline mode) for multi-session testing: ./gradlew runServer
+		server {
+			runDir "run-server"
+		}
+		client {
+			runDir "run"
+			programArgs "--username", "TwinlyDev"
+			if (compat) vmArg "-Dtwinly.mixinAudit=true"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Microsoft account authentication (device code flow). Bundled into the mod jar.
+	if (compat) {
+		modLocalRuntime "maven.modrinth:sodium:mc1.21.11-0.8.14-fabric"
+		modLocalRuntime "maven.modrinth:iris:1.10.8+1.21.11-fabric"
+		modLocalRuntime "maven.modrinth:simple-voice-chat:fabric-1.21.11-2.6.27"
+		modLocalRuntime "maven.modrinth:plasmo-voice:fabric-1.21.11-2.2.0-beta.4"
+		// Xaero's Minimap / World Map bundle xaerolib via JiJ (not loaded by Loom from modLocalRuntime);
+		// drop their jars into run/mods/ when testing Xaero in dev.
+		// ViaFabricPlus can't run from its Modrinth artifact in dev (its Lenni0451/Via libraries aren't
+		// published with it); test it with the release jar in a real launcher instead.
+	}
+
+	implementation(include("net.raphimc:MinecraftAuth:${project.minecraftauth_version}")) {
+		exclude group: 'com.google.code.gson'
+	}
+	implementation(include("net.lenni0451.commons:httpclient:${project.lenni_commons_version}"))
+	implementation(include("net.lenni0451.commons:gson:${project.lenni_commons_version}")) {
+		exclude group: 'com.google.code.gson'
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_twinly" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}

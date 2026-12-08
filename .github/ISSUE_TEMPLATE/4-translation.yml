@@ -1,0 +1,26 @@
+name: Translation
+description: A wrong, missing or clumsy string in the interface
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Russian are maintained; other languages are partly translated and fall back to English. Strings are in [`lang/`](https://github.com/SpolzerMod/twinly/tree/main/src/main/resources/assets/twinly/lang).
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "de_de"
+    validations:
+      required: true
+
+  - type: textarea
+    id: strings
+    attributes:
+      label: Strings
+      description: Key or where it shows up, what it says now, what it should say. Several at once is fine.
+      placeholder: |
+        twinly.btn.connect_count: "Verbinden %d" → "%d verbinden"
+    validations:
+      required: true

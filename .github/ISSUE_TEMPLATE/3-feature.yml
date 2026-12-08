@@ -1,0 +1,27 @@
+name: Idea
+description: Something Twinly should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What for
+      description: What is awkward or impossible right now. A real situation from your game helps more than a feature name.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it should work
+      description: Where it would live (hub, HUD, settings, a key) and what it would do.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: No open or closed issue suggests the same thing.
+          required: true

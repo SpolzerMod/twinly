@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "twinly",
+	"version": "${version}",
+	"name": "Twinly",
+	"description": "Multi-account client: several accounts online at once, switch between them instantly. Background accounts stay connected without rendering.",
+	"authors": ["Spolzer"],
+	"contact": {
+		"sources": "https://github.com/SpolzerMod/twinly",
+		"issues": "https://github.com/SpolzerMod/twinly/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/twinly/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.twinly.TwinlyClient"]
+	},
+	"mixins": ["twinly.mixins.json"],
+	"accessWidener": "twinly.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

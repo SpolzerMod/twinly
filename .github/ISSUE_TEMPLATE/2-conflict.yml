@@ -1,0 +1,55 @@
+name: Mod conflict
+description: Another mod breaks with several accounts, or Twinly breaks with it installed
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Twinly keeps several accounts in one game, so mods that remember "the" player, world or connection can get confused on a switch. Please make sure it really is the pair: the problem should go away when either mod is removed.
+
+  - type: input
+    id: mod
+    attributes:
+      label: Other mod and its version
+      placeholder: "Example Mod 2.3.1 (Modrinth)"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Twinly version
+      placeholder: "1.0.0-beta"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: when
+    attributes:
+      label: When does it break
+      options:
+        - On game start
+        - When a second account connects
+        - On switching accounts
+        - While an account is in the background
+        - On leaving a server
+        - Other (described below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what the other mod does without Twinly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "`.minecraft/logs/latest.log`, pasted or as an [mclo.gs](https://mclo.gs) link."
+      render: text
+    validations:
+      required: true
